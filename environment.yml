@@ -1,0 +1,29 @@
+name: austin-growth
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+
+  # Core data
+  - numpy
+  - pandas
+
+  # Geospatial
+  - gdal
+  - rasterio
+  - geopandas
+
+  # Machine learning
+  - scikit-learn
+  - xgboost
+  - pytorch
+
+  # Visualization
+  - matplotlib
+  - seaborn
+
+  # Notebooks and utilities
+  - jupyterlab
+  - ipykernel
+  - tqdm
+  - requests

@@ -1,0 +1,49 @@
+# --- Data (too large for git; recreate with download scripts) ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Geospatial file types, wherever they end up
+*.tif
+*.tiff
+*.nc
+*.zarr/
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.zip
+
+# --- Model outputs ---
+outputs/models/*
+!outputs/models/.gitkeep
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Environment / secrets ---
+.env
+.venv/
+
+# --- OS / editors ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- R / RStudio ---
+.Rhistory
+.RData
+.Rproj.user/
