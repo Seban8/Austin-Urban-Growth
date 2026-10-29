@@ -32,9 +32,3 @@ outputs/models/    Trained model files (not tracked by git)
 ```
 
 Data files are too large for GitHub. They are recreated by running the download scripts in `src/`.
-
-## Workflow
-
-1. `git pull` before you start working.
-2. Make changes and commit small, clear steps (e.g. "Add NLCD download script").
-3. `git push` when done.
