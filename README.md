@@ -31,4 +31,4 @@ outputs/figures/   Maps and plots
 outputs/models/    Trained model files (not tracked by git)
 ```
 
-Data files are too large for GitHub. They are recreated by running the download scripts in `src/`.
+Data files are too large for GitHub. See [data/README.md](data/README.md) for how to download each source.
