@@ -11,7 +11,7 @@ so anyone can rebuild `data/raw/` from scratch.
 | TIGER/Line counties 2024 | Study area mask (5 counties) | `data/raw/tl_2024_us_county/` | Downloaded |
 | USGS 3DEP DEM (1 arc-second) | Elevation and slope features | `data/raw/DEM/` | Downloaded |
 | TIGER/Line roads | Distance to roads | `data/raw/Roads/` | Downloaded |
-| Population (NHGIS) | Population features | — | Not started |
+| Population (NHGIS) | Population density | `data/raw/Population/` | Downloaded |
 | Edwards Aquifer zones (TCEQ) | Aquifer implications | — | Not started |
 | Transit | Transit implications | — | Not started |
 
@@ -103,6 +103,33 @@ inside the counties (`austin_mask` in `notebooks/01_explore_nlcd.ipynb`).
   shorter pieces than roads files.
 - **Downloaded:** 2026-11-04.
 
+## Population (NHGIS)
+
+- **What:** Total population per census block group (a neighborhood of about 600–3,000
+  people), on the 2010 block group borders.
+- **Years:** 2000, 2010, 2015 and 2020. Each start year uses the newest population known at
+  that time: 2000 for 2007–2009, 2010 for 2010, 2015 for 2015, 2020 for 2020 and 2025.
+- **Where:** IPUMS NHGIS Data Finder, https://data2.nhgis.org/main (free account needed).
+- **What to choose:**
+  - Time series table **CL8. Total Population**, standardized to 2010; years 2000, 2010,
+    2020; geographic level Block Group. NHGIS has moved the 2000 and 2020 counts onto the
+    2010 borders, so all years fit one set of shapes (2000 values are estimates with decimals).
+  - Source table **B01003. Total Population** from dataset `2011_2015_ACS5a` (American
+    Community Survey 5-year, 2011–2015); geographic level Block Group. Not the 1-year
+    `ACS1` datasets, which have no block groups.
+  - GIS file **2010, Block Group, Texas, 2010 TIGER/Line +**.
+  - Geographic extent Texas; Standard structure (CSV); time varies by column.
+- **Delivery:** Two zips, `nhgis0001_csv.zip` and `nhgis0001_shape.zip`. Unzip both into
+  `data/raw/Population/`, and unzip the inner zip in the shape folder too, giving
+  `nhgis0001_csv/*.csv` and `nhgis0001_shape/TX_blck_grp_2010.shp`.
+- **Columns used:** `GISJOIN` (join key, in every file), `COUNTYA` (county code),
+  `CL8AA2000` / `CL8AA2010` / `CL8AA2020` (CL8), `ADKWE001` (ACS estimate), `ALAND10`
+  (land area in m², from the shapes). The codebook `.txt` files explain every column.
+- **Check:** both CSVs have 15,811 Texas block groups and the shapefile 15,799. In the 21
+  road counties all 2,583 block groups have a shape; total population 3.28 M (2000),
+  4.23 M (2010), 4.56 M (2015), 5.26 M (2020).
+- **Downloaded:** 2026-11-05.
+
 ## Processed data
 
 Everything in `data/processed/` is calculated from `data/raw/` by the notebooks, and every
@@ -113,6 +140,7 @@ run, so delete and rebuild them whenever in doubt (Restart → Run All).
 |---|---|---|
 | `dem_30m.tif` | `02_align_layers` | Elevation (m), float32, NaN = no data |
 | `roads/roads_{all,major}_{year}.tif` | `02_align_layers` | 1 = road in the cell, 0 = no road, uint8 |
+| `population_density/pop_density_{year}.tif` | `02_align_layers` | People per km² of land (2000, 2010, 2015, 2020), float32, NaN = no data |
 | `slope_30m.tif` | `03_features` | Slope (degrees), float32 |
 | `road_dis/roads_dis_{all,major}_{year}.tif` | `03_features` | Distance to the nearest road (whole meters), uint16 |
 
@@ -120,6 +148,5 @@ run, so delete and rebuild them whenever in doubt (Restart → Run All).
 
 Add a section for each of these when it is downloaded, following the same pattern.
 
-- **Population:** NHGIS.
 - **Edwards Aquifer zones:** TCEQ.
 - **Transit.**
