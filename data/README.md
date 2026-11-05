@@ -67,6 +67,11 @@ inside the counties (`austin_mask` in `notebooks/01_explore_nlcd.ipynb`).
 ## TIGER/Line roads
 
 - **What:** Road lines from the Census Bureau, one zip file (shapefile) per county per year.
+- **Counties:** the 21 counties that overlap the NLCD download box: the 5 study counties plus
+  Burnet, Milam, Fayette, Bell, Lee, Guadalupe, Comal, Gonzales, Blanco, Lavaca, Bexar,
+  Burleson, Lampasas, Llano, Falls and Colorado (GEOIDs in `src/download_roads.py`). Roads are
+  needed for the whole box so that cells near the study-area border get correct distances to
+  roads. Washington, Robertson and San Saba only touch the box and are left out.
 - **Years:** 2007, 2008, 2009, 2010, 2015, 2020, 2025. These are the start years of the
   prediction windows (training 2007–2010, validation 2015, test 2020, forecast 2025). Features
   come from the start year, so roads from other years are not needed. TIGER has no county road
@@ -81,18 +86,35 @@ inside the counties (`austin_mask` in `notebooks/01_explore_nlcd.ipynb`).
 
 - **Edges vs roads:** before 2010 there is no roads file, only **edges**, which contain every
   line on the Census map (roads, rivers, railways, boundaries). Keep only the rows whose `MTFCC`
-  code starts with `S` (roads, e.g. `S1100` primary road, `S1400` local street).
+  code is a road for cars (the `ROAD_MTFCC` list in `notebooks/02_align_layers.ipynb`): this
+  drops rivers, railways and boundaries, and also walkways, bike paths and medians. Major roads
+  are `S1100` (primary) and `S1200` (secondary).
 - **Delivery:** Run `python src/download_roads.py`. It saves the zip files into
   `data/raw/Roads/` and skips files that are already there. No need to unzip: geopandas reads
   the zip directly.
-- **Check:** 35 zip files (5 counties × 7 years): 15 `edges` files for 2007–2009 and 20
+- **Reading the zips:** name the shapefile inside the zip explicitly,
+  `gpd.read_file(f'/vsizip/{file}/{file.stem}.shp')`. With just the zip path, GDAL sometimes
+  fails at random with "Support only 1 file in archive".
+- **Check:** 147 zip files (21 counties × 7 years): 63 `edges` files for 2007–2009 and 84
   `roads` files for 2010–2025.
-- **Caveats:**
-  - Only the 5 study counties are downloaded, so roads just outside the county borders are
-    missing. Distance to roads is too large for cells near the borders.
-  - Changes between years are partly the Census improving its maps, not only new roads. The
-    number of lines can even drop, because short road pieces get merged into longer ones.
+- **Caveat:** changes between years are partly the Census improving its maps, not only new
+  roads. The number of lines can even drop, because short road pieces get merged into longer
+  ones. Line counts are not a measure of road growth; edges files are also cut into much
+  shorter pieces than roads files.
 - **Downloaded:** 2026-11-04.
+
+## Processed data
+
+Everything in `data/processed/` is calculated from `data/raw/` by the notebooks, and every
+file sits on the NLCD grid (5821 × 5218, 30 m). The notebooks overwrite these files on every
+run, so delete and rebuild them whenever in doubt (Restart → Run All).
+
+| File(s) | Made by | Contents |
+|---|---|---|
+| `dem_30m.tif` | `02_align_layers` | Elevation (m), float32, NaN = no data |
+| `roads/roads_{all,major}_{year}.tif` | `02_align_layers` | 1 = road in the cell, 0 = no road, uint8 |
+| `slope_30m.tif` | `03_features` | Slope (degrees), float32 |
+| `road_dis/roads_dis_{all,major}_{year}.tif` | `03_features` | Distance to the nearest road (whole meters), uint16 |
 
 ## Not started yet
 
