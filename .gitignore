@@ -18,6 +18,7 @@ data/processed/*
 *.zip
 
 # --- Model outputs ---
+outputs/*_forecast_2025_2030.parquet
 outputs/models/*
 !outputs/models/.gitkeep
 *.pt

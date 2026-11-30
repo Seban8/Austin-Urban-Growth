@@ -12,8 +12,8 @@ so anyone can rebuild `data/raw/` from scratch.
 | USGS 3DEP DEM (1 arc-second) | Elevation and slope features | `data/raw/DEM/` | Downloaded |
 | TIGER/Line roads | Distance to roads | `data/raw/Roads/` | Downloaded |
 | Population (NHGIS) | Population density | `data/raw/Population/` | Downloaded |
-| Edwards Aquifer zones (TCEQ) | Aquifer implications | — | Not started |
-| Transit | Transit implications | — | Not started |
+| Edwards Aquifer zones (TCEQ) | Aquifer implications | — | Future work |
+| Transit | Transit implications | — | Future work |
 
 ## Study area
 
@@ -143,10 +143,13 @@ run, so delete and rebuild them whenever in doubt (Restart → Run All).
 | `population_density/pop_density_{year}.tif` | `02_align_layers` | People per km² of land (2000, 2010, 2015, 2020), float32, NaN = no data |
 | `slope_30m.tif` | `03_features` | Slope (degrees), float32 |
 | `road_dis/roads_dis_{all,major}_{year}.tif` | `03_features` | Distance to the nearest road (whole meters), uint16 |
+| `tables/table_{year}.parquet` (2007–2010, 2015, 2020) | `04_training_tables` | Random sample of 1 million eligible cells per window (start year → start year + 5): `start_year`, `land_cover`, `elevation`, `slope`, `dist_road_major`, `dist_road_all`, `pop_density`, `dev_share_small`, `dev_share_large`, `row`, `col`, `target` (0/1) |
+| `tables/table_2025.parquet` | `src/build_forecast_table.py` | Every undeveloped cell in 2025 (9.37 million) with the same features and no target, for the 2025→2030 forecast |
 
-## Not started yet
+## Future work
 
-Add a section for each of these when it is downloaded, following the same pattern.
+Not downloaded. These were planned for overlays on the forecast, not as model features; add a
+section for each one when it is downloaded, following the same pattern.
 
 - **Edwards Aquifer zones:** TCEQ.
-- **Transit.**
+- **Transit:** e.g. CapMetro stops.
