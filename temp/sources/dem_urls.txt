@@ -1,9 +1,0 @@
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n30w097/USGS_1_n30w097_20260623.tif
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n31w097/USGS_1_n31w097_20260623.tif
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n32w097/USGS_1_n32w097_20260113.tif
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n30w098/USGS_1_n30w098_20211103.tif
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n31w098/USGS_1_n31w098_20250509.tif
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n32w098/USGS_1_n32w098_20260113.tif
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n30w099/USGS_1_n30w099_20211103.tif
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n31w099/USGS_1_n31w099_20250509.tif
-https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/historical/n32w099/USGS_1_n32w099_20250509.tif

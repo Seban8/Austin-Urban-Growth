@@ -47,3 +47,8 @@ __pycache__/
 .Rhistory
 .RData
 .Rproj.user/
+
+# --- Local tool files and copies ---
+temp/
+anaconda_projects/
+.npm-cache/
