@@ -18,6 +18,7 @@ data/processed/*
 *.zip
 
 # --- Model outputs ---
+outputs/*_forecast_2025_2030.parquet
 outputs/models/*
 !outputs/models/.gitkeep
 *.pt
@@ -47,3 +48,8 @@ __pycache__/
 .Rhistory
 .RData
 .Rproj.user/
+
+# --- Local tool files and copies ---
+temp/
+anaconda_projects/
+.npm-cache/
