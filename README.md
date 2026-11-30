@@ -64,7 +64,7 @@ Run them in order; each one reads the files made by the ones before it.
 | `05_model_comparison` | Logistic Regression and XGBoost with `src/tabular_models.py`: scores, test predictions and the 2025→2030 forecast (run `src/build_forecast_table.py` first) |
 | `06_ablation` | Logistic Regression without roads, terrain or developed share |
 | `07_visualizations` | All report figures, saved to `outputs/figures/` |
-| `08_spatial_cnn` | Spatial CNN (implemented, not trained yet; see Limitations) |
+| `08_spatial_cnn` | Spatial CNN on 11 × 11-cell patches (`src/spatial_cnn.py`), compared with Logistic Regression and XGBoost on the same cells |
 
 The same models can also be run from the terminal after notebooks 02–04:
 
@@ -94,6 +94,24 @@ At the threshold chosen on validation (0.13), 28% of the cells it flags actually
 it finds 31% of all new development.
 
 ![Model scores](outputs/figures/fig03_model_scores.png)
+
+### Spatial CNN
+
+The CNN sees an 11 × 11-cell patch (330 m) around each cell, with 15 channels (land cover groups,
+terrain, roads, population, developed share), and learns spatial patterns itself. It was trained
+on 400,000 patches, a tenth of XGBoost's training data. All three models were scored on the same
+150,000 test cells (`notebooks/08_spatial_cnn.ipynb`, `outputs/cnn_comparison.csv`):
+
+| Model | PR AUC, test | ROC AUC, test | F1, test |
+|---|---|---|---|
+| Logistic Regression | 0.201 | 0.861 | 0.274 |
+| XGBoost | 0.249 | 0.873 | 0.285 |
+| Spatial CNN | 0.251 | 0.861 | 0.305 |
+
+The CNN ties with XGBoost on PR AUC and has the best F1, with a tenth of the data, but a lower
+ROC AUC. Seeing the neighborhood directly gives about the same information as the hand-made
+developed-share features. It underestimates the amount of growth even more than XGBoost, so
+XGBoost is used for the forecast.
 
 ### What drives growth
 
@@ -143,13 +161,12 @@ All figures are in [`outputs/figures/`](outputs/figures/), and the county table 
   (zoning, plats, utility districts), but none of the features capture that.
 - **Scores are per 30 m cell**, which is strict: flagging the field next to the one that was
   built on counts as both a miss and a false alarm.
-- **The Spatial CNN has not been trained.** `src/spatial_cnn.py` keeps one year of rasters in
-  memory but shuffles patches from four years, so it reloads the rasters almost every patch.
-  Training needs the patches to be grouped by year (or extracted up front) first.
+- **The Spatial CNN uses less data.** Patches take a lot of memory (700,000 patches are about
+  2.5 GB), so it was trained on 400,000 cells instead of 4 million, with little tuning.
 
 ## Future work
 
-- Train the Spatial CNN after fixing the patch loading.
+- Train the Spatial CNN on more data and larger patches, and try combining it with XGBoost.
 - Overlay the forecast on the Edwards Aquifer recharge and contributing zones (TCEQ) to estimate
   how much predicted growth falls on environmentally sensitive land.
 - Overlay the forecast on CapMetro transit stops to estimate how much predicted growth lies
