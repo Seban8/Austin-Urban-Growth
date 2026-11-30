@@ -32,3 +32,21 @@ outputs/models/    Trained model files (not tracked by git)
 ```
 
 Data files are too large for GitHub. See [data/README.md](data/README.md) for how to download each source.
+
+## Reproducible modeling pipeline
+
+After running notebooks 02–04 to create the aligned layers and training tables:
+
+```bash
+python src/build_forecast_table.py
+python src/run_tabular_models.py
+```
+
+The first command creates the unlabeled 2025 feature table. The second trains
+Logistic Regression and XGBoost using 2007–2015 windows, evaluates on 2015–2020
+and 2020–2025, and writes metrics to `outputs/models/model_results.csv` plus
+2025–2030 forecast probabilities when the forecast table is available.
+
+The Spatial CNN is run interactively from `notebooks/08_spatial_cnn.ipynb`. It
+uses lazy 11×11 raster patches, weighted binary loss for rare development, the
+same temporal splits, and saves its weights and metrics under `outputs/models/`.
